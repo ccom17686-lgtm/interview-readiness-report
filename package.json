@@ -1,0 +1,20 @@
+{
+  "name": "ai-careerforge",
+  "version": "1.0.0",
+  "description": "AI-powered interview readiness platform",
+  "main": "index.html",
+  "scripts": {
+    "start": "npx serve ."
+  },
+  "keywords": [
+    "ai",
+    "interview",
+    "readiness",
+    "hackathon"
+  ],
+  "author": "CareerForge Team",
+  "license": "MIT",
+  "dependencies": {
+    "serve": "^14.2.1"
+  }
+}

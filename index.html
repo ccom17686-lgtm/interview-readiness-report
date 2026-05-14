@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI CareerForge | Interview Readiness Platform</title>
+    <meta name="description" content="Measure your interview readiness with AI-powered assessment. Get a score and a personalized improvement plan in under 2 minutes.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Plus+Jakarta+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.4.120/pdf.min.js"></script>
+</head>
+<body>
+<div id="app">
+
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="container">
+            <div class="logo" onclick="showHome(); window.scrollTo({top: 0, behavior: 'smooth'});">
+                <span class="logo-icon"><i data-lucide="zap"></i></span>
+                <span class="logo-text">CareerForge <span class="accent">AI</span></span>
+            </div>
+            <div class="nav-links">
+                <a href="#features" onclick="showHome()">Features</a>
+                <a href="#about" onclick="showHome()">About</a>
+                <button class="btn btn-primary" id="nav-cta" onclick="startAssessment()">Start Assessment</button>
+            </div>
+        </div>
+    </nav>
+
+    <main id="main-content">
+
+        <!-- ===================== HERO ===================== -->
+        <section class="hero" id="hero">
+            <div class="container">
+                <div class="hero-content">
+                    <span class="badge pulse-badge"><i data-lucide="clock"></i> &nbsp;Complete in under 2 minutes</span>
+                    <h1>Measure Your <span class="gradient-text">Interview Readiness</span> — Before It's Too Late</h1>
+                    <p>Millions of graduates discover their preparation gaps only after failing interviews. CareerForge AI gives you an objective score across Technical, Resume, Communication & Portfolio — in under 2 minutes.</p>
+                    <div class="hero-actions">
+                        <button class="btn btn-large btn-primary" onclick="startAssessment()">
+                            Get My Readiness Score &nbsp;<i data-lucide="arrow-right"></i>
+                        </button>
+                        <button class="btn btn-large btn-secondary" onclick="document.getElementById('features').scrollIntoView({behavior:'smooth'})">
+                            See How It Works
+                        </button>
+                    </div>
+                    <div class="hero-stats">
+                        <div class="stat"><span class="stat-value">0–100</span><span class="stat-label">Readiness Score</span></div>
+                        <div class="stat-divider"></div>
+                        <div class="stat"><span class="stat-value">&lt;2 min</span><span class="stat-label">Total Time</span></div>
+                        <div class="stat-divider"></div>
+                        <div class="stat"><span class="stat-value">4 Pillars</span><span class="stat-label">Evaluated</span></div>
+                    </div>
+                </div>
+                <div class="hero-visual">
+                    <div class="glass-card main-card">
+                        <div class="card-header">
+                            <div class="dots"><span></span><span></span><span></span></div>
+                            <span class="title">Readiness Analysis</span>
+                        </div>
+                        <div class="card-body">
+                            <div class="readiness-gauge">
+                                <svg viewBox="0 0 100 100">
+                                    <circle class="bg" cx="50" cy="50" r="45"></circle>
+                                    <circle class="meter" cx="50" cy="50" r="45" style="stroke-dashoffset: 80;"></circle>
+                                </svg>
+                                <div class="gauge-value">
+                                    <span class="number">84</span>
+                                    <span class="percent">%</span>
+                                </div>
+                            </div>
+                            <div class="mini-stats">
+                                <div class="mini-stat">
+                                    <div class="bar-label"><span>Technical</span><span>88%</span></div>
+                                    <div class="bar"><div class="fill" style="width:88%"></div></div>
+                                </div>
+                                <div class="mini-stat">
+                                    <div class="bar-label"><span>Resume</span><span>82%</span></div>
+                                    <div class="bar"><div class="fill" style="width:82%"></div></div>
+                                </div>
+                                <div class="mini-stat">
+                                    <div class="bar-label"><span>Communication</span><span>78%</span></div>
+                                    <div class="bar"><div class="fill" style="width:78%"></div></div>
+                                </div>
+                                <div class="mini-stat">
+                                    <div class="bar-label"><span>Portfolio</span><span>88%</span></div>
+                                    <div class="bar"><div class="fill" style="width:88%"></div></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="level-badge-hero expert">Expert Ready</div>
+                    <div class="floating-element element-1"><i data-lucide="check-circle"></i><span>Resume Optimized</span></div>
+                    <div class="floating-element element-2"><i data-lucide="trending-up"></i><span>Score: 84/100</span></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================== FEATURES ===================== -->
+        <section class="features" id="features">
+            <div class="container">
+                <div class="section-header">
+                    <span class="badge">4 Evaluation Pillars</span>
+                    <h2>Everything Recruiters <span class="gradient-text">Actually Judge</span></h2>
+                    <p class="section-sub">Our assessment mirrors the exact criteria top recruiters use to evaluate candidates.</p>
+                </div>
+                <div class="features-grid">
+                    <div class="feature-card glass-card">
+                        <div class="feature-icon tech-icon"><i data-lucide="code-2"></i></div>
+                        <div class="feature-num">01</div>
+                        <h3>Technical Skills</h3>
+                        <p>Domain-specific competency mapping across Frontend, Backend, Data Science & Mobile. Identifies your skill gaps vs. industry benchmarks.</p>
+                    </div>
+                    <div class="feature-card glass-card">
+                        <div class="feature-icon resume-icon"><i data-lucide="file-text"></i></div>
+                        <div class="feature-num">02</div>
+                        <h3>Resume Quality</h3>
+                        <p>AI-powered scanning for impact-driven language, keyword density, quantifiable results, and structural completeness.</p>
+                    </div>
+                    <div class="feature-card glass-card">
+                        <div class="feature-icon comm-icon"><i data-lucide="message-circle"></i></div>
+                        <div class="feature-num">03</div>
+                        <h3>Communication Gaps</h3>
+                        <p>Evaluates your ability to articulate complex ideas using the STAR method — a critical soft skill most candidates underestimate.</p>
+                    </div>
+                    <div class="feature-card glass-card">
+                        <div class="feature-icon port-icon"><i data-lucide="layout-dashboard"></i></div>
+                        <div class="feature-num">04</div>
+                        <h3>Portfolio Strength</h3>
+                        <p>Assesses your digital presence, project quality, and GitHub activity to determine your real-world impact as a developer.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================== HOW IT WORKS ===================== -->
+        <section class="how-it-works" id="about">
+            <div class="container">
+                <div class="section-header">
+                    <span class="badge">How It Works</span>
+                    <h2>Your Path to <span class="gradient-text">Interview Confidence</span></h2>
+                </div>
+                <div class="steps-row">
+                    <div class="how-step">
+                        <div class="step-num">1</div>
+                        <h4>Take the 4-Step Assessment</h4>
+                        <p>Answer targeted questions across all 4 readiness pillars in under 2 minutes.</p>
+                    </div>
+                    <div class="step-arrow"><i data-lucide="chevron-right"></i></div>
+                    <div class="how-step">
+                        <div class="step-num">2</div>
+                        <h4>Get Your Readiness Score</h4>
+                        <p>Receive a 0–100 score with a Beginner / Intermediate / Expert level rating.</p>
+                    </div>
+                    <div class="step-arrow"><i data-lucide="chevron-right"></i></div>
+                    <div class="how-step">
+                        <div class="step-num">3</div>
+                        <h4>Follow Your Roadmap</h4>
+                        <p>Act on a personalized 7-day improvement plan with specific, actionable steps.</p>
+                    </div>
+                </div>
+                <div class="cta-row">
+                    <button class="btn btn-primary btn-large" onclick="startAssessment()">Start Free Assessment &nbsp;<i data-lucide="zap"></i></button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================== ASSESSMENT ===================== -->
+        <div id="assessment-container" class="hidden">
+            <div class="global-timer-progress"><div id="global-timer-fill"></div></div>
+            <div class="container narrow">
+                <div class="timer-bar">
+                    <i data-lucide="timer"></i>
+                    <span>Time Elapsed: </span>
+                    <span id="timer-display" class="timer-val">0:00</span>
+                    <span class="timer-note">Goal: under 2 min</span>
+                </div>
+                <div class="assessment-card glass-card">
+                    <div class="assessment-progress">
+                        <div class="step-labels">
+                            <span class="step-label">Technical</span>
+                            <span class="step-label">Resume</span>
+                            <span class="step-label">Communication</span>
+                            <span class="step-label">Portfolio</span>
+                        </div>
+                        <div class="progress-steps">
+                            <div class="step active" id="step-dot-1"></div>
+                            <div class="step" id="step-dot-2"></div>
+                            <div class="step" id="step-dot-3"></div>
+                            <div class="step" id="step-dot-4"></div>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="progress-fill" style="width:25%"></div>
+                        </div>
+                    </div>
+                    <div id="step-content"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===================== RESULTS ===================== -->
+        <section id="results-container" class="hidden">
+            <div class="container">
+                <div class="results-header">
+                    <h2>Your <span class="gradient-text">Interview Readiness Report</span></h2>
+                    <p id="results-meta">AI-generated analysis of your Technical, Resume, Communication & Portfolio profile.</p>
+                    <div id="time-taken" class="time-taken-badge"></div>
+                </div>
+
+                <div class="results-grid">
+                    <div class="glass-card main-score-card">
+                        <h3>Overall Score</h3>
+                        <div class="readiness-gauge large">
+                            <svg viewBox="0 0 100 100">
+                                <circle class="bg" cx="50" cy="50" r="45"></circle>
+                                <circle class="meter" id="final-meter" cx="50" cy="50" r="45" style="stroke-dashoffset:282;"></circle>
+                            </svg>
+                            <div class="gauge-value">
+                                <span class="number" id="final-score">0</span>
+                                <span class="percent">%</span>
+                            </div>
+                        </div>
+                        <div class="score-badge" id="readiness-level">Calculating...</div>
+                        <p class="level-description" id="level-description"></p>
+                    </div>
+
+                    <div class="glass-card breakdown-card">
+                        <h3>Pillar-by-Pillar Breakdown</h3>
+                        <div class="breakdown-list">
+                            <div class="breakdown-item">
+                                <div class="item-info">
+                                    <span class="icon tech-c"><i data-lucide="code-2"></i></span>
+                                    <span class="label">Technical Skills</span>
+                                    <span class="val" id="score-tech">0%</span>
+                                </div>
+                                <div class="bar"><div class="fill tech-fill" id="bar-tech" style="width:0%"></div></div>
+                            </div>
+                            <div class="breakdown-item">
+                                <div class="item-info">
+                                    <span class="icon resume-c"><i data-lucide="file-text"></i></span>
+                                    <span class="label">Resume Quality</span>
+                                    <span class="val" id="score-resume">0%</span>
+                                </div>
+                                <div class="bar"><div class="fill resume-fill" id="bar-resume" style="width:0%"></div></div>
+                            </div>
+                            <div class="breakdown-item">
+                                <div class="item-info">
+                                    <span class="icon comm-c"><i data-lucide="message-circle"></i></span>
+                                    <span class="label">Communication</span>
+                                    <span class="val" id="score-comm">0%</span>
+                                </div>
+                                <div class="bar"><div class="fill comm-fill" id="bar-comm" style="width:0%"></div></div>
+                            </div>
+                            <div class="breakdown-item">
+                                <div class="item-info">
+                                    <span class="icon port-c"><i data-lucide="layout-dashboard"></i></span>
+                                    <span class="label">Portfolio Strength</span>
+                                    <span class="val" id="score-port">0%</span>
+                                </div>
+                                <div class="bar"><div class="fill port-fill" id="bar-port" style="width:0%"></div></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="ai-insight-box fade-in" style="animation-delay: 0.4s">
+                    <!-- AI Sentiment Card -->
+                    <div class="result-card sentiment-card full-width fade-in">
+                        <div class="sentiment-header">
+                            <div class="sentiment-icon"><i data-lucide="brain-circuit"></i></div>
+                            <div class="sentiment-meta">
+                                <h4 id="sentiment-tag">AI Sentiment & Tone Analysis</h4>
+                                <p id="sentiment-pct">Loading analysis...</p>
+                            </div>
+                        </div>
+                        <div class="sentiment-bar"><div id="sentiment-fill" class="sentiment-progress"></div></div>
+                        <p id="sentiment-desc" class="sentiment-msg">Analyzing your communication style and market alignment...</p>
+                    </div>
+
+                    <!-- NEW: Resume AI Insights Card -->
+                    <div class="result-card insights-card full-width fade-in">
+                        <div class="sentiment-header">
+                            <div class="sentiment-icon"><i data-lucide="file-search"></i></div>
+                            <div class="sentiment-meta">
+                                <h4>Resume AI Insights</h4>
+                                <p id="resume-insight-signal">Analyzing document signals...</p>
+                            </div>
+                        </div>
+                        <div id="resume-tags" class="insight-tags">
+                            <!-- Tags will be injected here -->
+                        </div>
+                    </div>
+                </div>
+
+                <div class="improvement-plan">
+                    <h3><i data-lucide="award"></i> Personalized Improvement Plan</h3>
+                    <div class="plan-grid" id="improvement-list"></div>
+                </div>
+
+                <div class="roadmap-section">
+                    <h3><i data-lucide="calendar"></i> Your 7-Day Readiness Roadmap</h3>
+                    <div class="roadmap-container" id="roadmap-list"></div>
+                </div>
+
+                <div class="result-actions">
+                    <button class="btn btn-primary btn-large" onclick="resetAssessment()"><i data-lucide="refresh-ccw"></i>&nbsp; Retake Assessment</button>
+                    <button class="btn btn-secondary btn-large" onclick="showHome()"><i data-lucide="home"></i>&nbsp; Back to Home</button>
+                    <button class="btn btn-secondary btn-large" onclick="downloadPDF()"><i data-lucide="download"></i>&nbsp; Download PDF Report</button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-inner">
+                <div class="logo">
+                    <span class="logo-icon"><i data-lucide="zap"></i></span>
+                    <span class="logo-text">CareerForge <span class="accent">AI</span></span>
+                </div>
+                <p>Built for the <strong>AI CareerForge Hackathon</strong> by nsaidTalks · &copy; 2026</p>
+                <p class="footer-sub">Evaluation must not exceed 2 minutes of candidate time.</p>
+            </div>
+        </div>
+    </footer>
+
+</div>
+
+    <button id="back-to-top" class="back-to-top hidden" onclick="window.scrollTo({top: 0, behavior: 'smooth'});">
+        <i data-lucide="arrow-up"></i>
+    </button>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script src="app.js"></script>
+<script>lucide.createIcons();</script>
+</body>
+</html>
